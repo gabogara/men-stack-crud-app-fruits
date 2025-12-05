@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update a fruit</title>
+  </head>
+  <body>
+    <a href="/fruit">Back to Fruits</a>
+    <!-- update the header -->
+    <h1>Edit <%= fruit.name %></h1>
+    <form action="/fruit/<%=fruit._id%>?_method=PUT" method="POST">
+      <label for="name">Name:</label>
+      <input type="text" name="name" id="name" />
+
+      <label for="isReadyToEat">Ready to Eat?</label>
+      <!-- prettier-ignore -->
+      <input
+        type="checkbox"
+        name="isReadyToEat"
+        id="isReadyToEat"
+        <% if (fruit.isReadyToEat) { %>
+      checked <% } %> />
+
+      <!-- update the button text -->
+      <button type="submit">Update Fruit</button>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+<!-- views/fruits/show.ejs -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= fruit.name %></title>
+    <!-- Dynamic title based on fruit name -->
+  </head>
+  <!-- views/fruits/show.ejs -->
+
+  <body>
+    <h1><%= fruit.name %></h1>
+    <a href="/fruit/">Back to Fruits</a>
+    <a href="/fruit/<%= fruit._id %>/edit">Edit <%= fruit.name %></a>
+
+    <!-- Conditional rendering based on fruit's readiness -->
+    <% if (fruit.isReadyToEat) { %>
+    <p>This fruit is ready to eat!</p>
+    <% } else { %>
+    <p>This fruit is not ready to eat!</p>
+    <% } %>
+    <form action="/fruits/<%=fruit._id%>?_method=DELETE" method="POST">
+      <button type="submit">Delete <%= fruit.name %></button>
+    </form>
+  </body>
+</html>
